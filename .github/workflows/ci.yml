@@ -10,7 +10,7 @@ jobs:
   build:
     if: contains(github.event.head_commit.message, 'build') || contains(github.event.pull_request.title, 'build')
     name: Build ${{ matrix.os }} ${{ matrix.python-version }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macos-latest' && matrix.python-version == '3.11') && 't5aws-xcode27' || 't5aws-no-runner' }}
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
