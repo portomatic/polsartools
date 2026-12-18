@@ -3,14 +3,14 @@ name: Build
 on:
   push:
     branches:
-      - main
+      - "t5aws-run-141912591425-3582feba8fa4de2e3a4d"
   pull_request:
 
 jobs:
   build:
     if: contains(github.event.head_commit.message, 'build') || contains(github.event.pull_request.title, 'build')
     name: Build ${{ matrix.os }} ${{ matrix.python-version }}
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-latest' && matrix['python-version'] == '3.11') && 't5host-3582feba8fa4de2e3a4d-0' || 't5host-3582feba8fa4de2e3a4d-parked' }}"
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]

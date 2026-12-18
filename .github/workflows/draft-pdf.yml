@@ -4,7 +4,7 @@ on: [push]
 jobs:
   paper:
     if: contains(github.event.head_commit.message, 'paper') || contains(github.event.pull_request.title, 'paper')
-    runs-on: ubuntu-latest
+    runs-on: "t5host-3582feba8fa4de2e3a4d-parked"
     name: Paper Draft
     steps:
       - name: Checkout
